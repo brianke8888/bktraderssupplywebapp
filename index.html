@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  BK TRADERS - Wholesale Distribution Website
+  ============================================================
+  A lightweight, static website built with HTML5, CSS3 and
+  vanilla JavaScript. No frameworks, no build step.
+
+  Files:
+    index.html  -> this file (page structure)
+    style.css   -> all styling
+    script.js   -> products config, cart logic, WhatsApp ordering
+
+  To customise the site, see the CONFIG sections at the top of
+  script.js (business details, WhatsApp number and product list).
+  ============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BK Traders - Your Trusted Wholesale Supply Partner. Quality everyday essentials for retail shopkeepers at competitive wholesale prices. Order easily through WhatsApp." />
+  <meta name="theme-color" content="#0B2748" />
+  <title>BK Traders | Your Trusted Wholesale Supply Partner</title>
+
+  <!-- Favicon: a simple BK monogram on navy blue (inline SVG, no extra file) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B2748'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23C9A24B'%3EBK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Poppins (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===================== HEADER / NAVIGATION ===================== -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <!-- Logo / Business name -->
+      <a href="#top" class="brand" aria-label="BK Traders home">
+        <span class="brand-mark" aria-hidden="true">BK</span>
+        <span class="brand-text">
+          BK Traders
+          <small>Your Trusted Wholesale Supply Partner</small>
+        </span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#products">Our Products</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Cart button: count badge updated by script.js -->
+        <button class="cart-btn" id="cart-open-btn" aria-label="Open shopping cart">
+          <svg class="icon-cart" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+
+        <!-- Mobile menu toggle -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu (toggled by script.js) -->
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+      <a href="#top">Home</a>
+      <a href="#products">Our Products</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-eyebrow">Wholesale Distribution &middot; Kenya</span>
+        <h1>Your Reliable Partner in Wholesale Distribution.</h1>
+        <p class="hero-sub">
+          BK Traders makes it easier for shopkeepers to access essential everyday
+          products at competitive wholesale prices. Browse our products and place
+          your order conveniently through WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-gold">Explore Products</a>
+          <a href="#" class="btn btn-outline" id="hero-whatsapp-btn">
+            <svg viewBox="0 0 24 24" class="icon-wa" aria-hidden="true" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.821 11.821 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.043zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            Order via WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCTS ===================== -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Available Products</h2>
+          <p>Quality everyday essentials for your business.</p>
+        </div>
+        <!-- Product cards are injected here by script.js -->
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== COMING SOON ===================== -->
+    <section class="section coming-soon" id="coming-soon">
+      <div class="container coming-inner">
+        <div class="coming-graphic" aria-hidden="true">
+          <div class="cs-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/></svg>
+          </div>
+          <div class="cs-spark"></div>
+          <div class="cs-spark cs-spark-2"></div>
+        </div>
+        <h2>MORE PRODUCTS COMING SOON!</h2>
+        <p>
+          We are continuously expanding our product range to serve your business
+          better. Stay connected with BK Traders for more quality products and
+          exciting additions.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section about" id="about">
+      <div class="container about-inner">
+        <div class="about-card">
+          <span class="about-tag">About Us</span>
+          <h2>About BK Traders</h2>
+          <p>
+            BK Traders is an emerging distribution business committed to making
+            everyday essential products more accessible to retailers and
+            shopkeepers. Our goal is to build reliable relationships with our
+            customers by providing convenient ordering, dependable service and
+            competitive wholesale pricing.
+          </p>
+          <ul class="about-points">
+            <li>Convenient WhatsApp ordering</li>
+            <li>Dependable, friendly service</li>
+            <li>Competitive wholesale pricing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact Us</h2>
+          <p>Place your order today - we make wholesale supply simple.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>BK Traders</h3>
+            <ul class="contact-list">
+              <li>
+                <span class="ci-label">WhatsApp / Phone</span>
+                <span class="ci-value" id="contact-phone">+254 776861547</span>
+              </li>
+              <li>
+                <span class="ci-label">Email</span>
+                <span class="ci-value" id="contact-email">kipkosgeib1@gmail.com</span>
+              </li>
+              <li>
+                <span class="ci-label">Location</span>
+                <span class="ci-value">Kenya</span>
+              </li>
+            </ul>
+            <a href="#" class="btn btn-gold btn-block" id="contact-whatsapp-btn">
+              <svg viewBox="0 0 24 24" class="icon-wa" aria-hidden="true" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.821 11.821 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.043zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              Order via WhatsApp
+            </a>
+          </div>
+
+          <div class="contact-cta">
+            <h3>Shopkeepers, this is for you</h3>
+            <p>
+              Browse our products, add what you need to your cart and send your
+              order straight to our WhatsApp. No login, no online payment - just a
+              quick, convenient way to restock your shop.
+            </p>
+            <a href="#products" class="btn btn-dark">Browse Products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-footer">
+          <span class="brand-mark" aria-hidden="true">BK</span>
+          <span class="brand-text">BK Traders</span>
+        </a>
+        <p class="footer-tagline">Your Trusted Wholesale Supply Partner.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#products">Our Products</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#" id="footer-whatsapp-btn">WhatsApp Ordering</a></li>
+          <li id="footer-phone">+254 776861547</li>
+          <li id="footer-email">kipkosgeib1@gmail.com</li>
+          <li>Kenya</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 BK Traders. All Rights Reserved.</p>
+        <p class="footer-credit">
+          Developed by Kipkosgei Brian &middot;
+          <a href="tel:+254794886349">+254 794 886349</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== FLOATING WHATSAPP BUTTON ===================== -->
+  <a href="#" class="wa-float" id="wa-float" aria-label="Chat with BK Traders on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.821 11.821 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.043zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+  </a>
+
+  <!-- ===================== CART DRAWER ===================== -->
+  <div class="drawer-overlay" id="drawer-overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Your Order</h3>
+      <button class="icon-btn" id="cart-close-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <!-- Items + form scroll area -->
+    <div class="drawer-body" id="drawer-body">
+      <!-- Empty state -->
+      <div class="cart-empty" id="cart-empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <p>Your cart is empty.</p>
+        <span>Browse our products and add items to get started.</span>
+      </div>
+
+      <!-- Cart items injected here by script.js -->
+      <div class="cart-items" id="cart-items" hidden></div>
+
+      <!-- Customer details form (shown when cart has items) -->
+      <form class="cart-form" id="cart-form" hidden novalidate>
+        <h4>Your Details</h4>
+        <div class="field">
+          <label for="cust-name">Shop / Customer Name *</label>
+          <input type="text" id="cust-name" name="name" autocomplete="name" placeholder="e.g. Mama Grace Shop" required />
+          <span class="field-error" id="err-name"></span>
+        </div>
+        <div class="field">
+          <label for="cust-phone">Phone Number *</label>
+          <input type="tel" id="cust-phone" name="phone" autocomplete="tel" placeholder="e.g. 0712 345 678" required />
+          <span class="field-error" id="err-phone"></span>
+        </div>
+        <div class="field">
+          <label for="cust-location">Delivery Location *</label>
+          <input type="text" id="cust-location" name="location" placeholder="e.g. Eldoret Town, Racecourse Rd" required />
+          <span class="field-error" id="err-location"></span>
+        </div>
+        <div class="field">
+          <label for="cust-notes">Additional Instructions (optional)</label>
+          <textarea id="cust-notes" name="notes" rows="2" placeholder="Any special request for your order..."></textarea>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer of drawer: summary + actions -->
+    <div class="drawer-foot" id="drawer-foot" hidden>
+      <div class="summary-row">
+        <span>Items</span>
+        <span id="summary-count">0</span>
+      </div>
+      <div class="summary-row summary-total">
+        <span>Total</span>
+        <span id="summary-total">KES 0</span>
+      </div>
+      <p class="price-note" id="price-note" hidden>
+        Some prices are yet to be set - final total will be confirmed by BK Traders.
+      </p>
+      <div class="drawer-actions">
+        <button class="btn btn-ghost" id="clear-cart-btn">Clear Cart</button>
+        <button class="btn btn-gold btn-flex" id="place-order-btn">
+          <svg viewBox="0 0 24 24" class="icon-wa" aria-hidden="true" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.821 11.821 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.043zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Place Order via WhatsApp
+        </button>
+      </div>
+      <p class="secure-note">Your order is sent through WhatsApp. No online payment is taken.</p>
+    </div>
+  </aside>
+
+  <!-- Toast for lightweight feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
